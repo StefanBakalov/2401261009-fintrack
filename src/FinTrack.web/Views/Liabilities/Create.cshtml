@@ -1,0 +1,64 @@
+﻿@model FinTrack.Web.Models.ViewModels.LiabilityFormViewModel
+@{
+    ViewData["Title"] = "Create Liability";
+}
+
+<div class="container" style="max-width: 600px; margin-top: 2rem;">
+    <div class="fin-card">
+        <h3 class="mb-4">Create Liability</h3>
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label text-muted">Title</label>
+                <input asp-for="Title" class="form-control bg-dark text-white border-secondary" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="LiabilityType" class="form-label text-muted">Liability Type</label>
+                <select asp-for="LiabilityType" class="form-select bg-dark text-white border-secondary">
+                    @foreach (var type in FinTrack.Web.Models.Entities.DomainConstants.LiabilityTypes)
+                    {
+                        <option value="@type">@type</option>
+                    }
+                </select>
+                <span asp-validation-for="LiabilityType" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="TotalOwedEur" class="form-label text-muted">Total Owed (EUR)</label>
+                    <input asp-for="TotalOwedEur" type="number" step="0.01" class="form-control bg-dark text-white border-secondary" />
+                    <span asp-validation-for="TotalOwedEur" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="InterestRate" class="form-label text-muted">Interest Rate (%)</label>
+                    <input asp-for="InterestRate" type="number" step="0.01" min="0" max="100" class="form-control bg-dark text-white border-secondary" />
+                    <span asp-validation-for="InterestRate" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="MonthlyPaymentEur" class="form-label text-muted">Monthly Payment (EUR)</label>
+                    <input asp-for="MonthlyPaymentEur" type="number" step="0.01" class="form-control bg-dark text-white border-secondary" />
+                    <span asp-validation-for="MonthlyPaymentEur" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="DueDate" class="form-label text-muted">Due Date</label>
+                    <input asp-for="DueDate" type="date" class="form-control bg-dark text-white border-secondary" />
+                    <span asp-validation-for="DueDate" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-check mb-4">
+                <input asp-for="IsActive" class="form-check-input" />
+                <label asp-for="IsActive" class="form-check-label text-muted">Active Liability</label>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">Save Liability</button>
+            <a asp-action="Index" class="btn btn-outline-light w-100 mt-2">Cancel</a>
+        </form>
+    </div>
+</div>

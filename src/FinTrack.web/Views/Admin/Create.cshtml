@@ -1,0 +1,49 @@
+﻿@model FinTrack.Web.Models.ViewModels.UserFormViewModel
+@{
+    ViewData["Title"] = "Create User";
+}
+
+<div class="container" style="max-width: 600px; margin-top: 2rem;">
+    <div class="fin-card">
+        <h3 class="mb-4">Create New User</h3>
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="FullName" class="form-label text-muted">Full Name</label>
+                <input asp-for="FullName" class="form-control bg-dark text-white border-secondary" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label text-muted">Email</label>
+                <input asp-for="Email" class="form-control bg-dark text-white border-secondary" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="RoleLevel" class="form-label text-muted">Role Level</label>
+                <select asp-for="RoleLevel" class="form-select bg-dark text-white border-secondary">
+                    <option value="0">0 - Restricted (Guest view)</option>
+                    <option value="1">1 - User (Can search/AI)</option>
+                    <option value="2">2 - Administrator (Full access)</option>
+                </select>
+                <span asp-validation-for="RoleLevel" class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="IsActive" class="form-check-input" />
+                <label asp-for="IsActive" class="form-check-label text-muted">Account Active (Unchecking prevents login)</label>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Password" class="form-label text-muted">Password (Min 8 characters)</label>
+                <input asp-for="Password" type="password" class="form-control bg-dark text-white border-secondary" required />
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">Create User</button>
+            <a asp-action="Index" class="btn btn-outline-light w-100 mt-2">Cancel</a>
+        </form>
+    </div>
+</div>

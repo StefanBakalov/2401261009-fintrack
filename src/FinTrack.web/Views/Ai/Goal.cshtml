@@ -1,0 +1,44 @@
+﻿@model FinTrack.Web.Models.ViewModels.GoalRequestViewModel
+@{
+    ViewData["Title"] = "Goal Setter";
+}
+
+<div class="container" style="max-width: 600px; margin-top: 2rem;">
+    <div class="fin-card">
+        <h3 class="mb-4">Set a Financial Goal</h3>
+        <form asp-action="Goal" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="GoalName" class="form-label text-muted">What is your goal?</label>
+                <input asp-for="GoalName" class="form-control bg-dark text-white border-secondary" placeholder="e.g., Buy a car, Emergency Fund" />
+                <span asp-validation-for="GoalName" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="TargetAmount" class="form-label text-muted">Target Amount (€)</label>
+                    <input asp-for="TargetAmount" type="number" step="100" class="form-control bg-dark text-white border-secondary" />
+                    <span asp-validation-for="TargetAmount" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="TimeframeYears" class="form-label text-muted">Timeframe (Years)</label>
+                    <input asp-for="TimeframeYears" type="number" class="form-control bg-dark text-white border-secondary" />
+                    <span asp-validation-for="TimeframeYears" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <label asp-for="Strategy" class="form-label text-muted">Strategy</label>
+                <select asp-for="Strategy" class="form-select bg-dark text-white border-secondary">
+                    <option value="COSTS">Low Risk (Savings Account)</option>
+                    <option value="BALANCED">Balanced (Index Funds)</option>
+                    <option value="AGGRESSIVE">Aggressive (Crypto/Stocks)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">Generate AI Plan</button>
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-light w-100 mt-2">Cancel</a>
+        </form>
+    </div>
+</div>

@@ -1,0 +1,75 @@
+﻿@model FinTrack.Web.Models.ViewModels.TransactionFormViewModel
+@{
+    ViewData["Title"] = "Create Transaction";
+}
+
+<div class="container" style="max-width: 600px; margin-top: 2rem;">
+    <div class="fin-card">
+        <h3 class="mb-4">Create Transaction</h3>
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="AccountId" class="form-label text-muted">Account (Optional)</label>
+                <select asp-for="AccountId" class="form-select bg-dark text-white border-secondary">
+                    <option value="">-- No Account (Cash) --</option>
+                    @foreach (var acc in ViewBag.Accounts as List<FinTrack.Web.Models.Entities.Account> ?? new List<FinTrack.Web.Models.Entities.Account>())
+                    {
+                        <option value="@acc.Id">@acc.Name (€@acc.Balance.ToString("N2"))</option>
+                    }
+                </select>
+                <span asp-validation-for="AccountId" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label text-muted">Description / Title</label>
+                <input asp-for="Title" class="form-control bg-dark text-white border-secondary" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="TransactionType" class="form-label text-muted">Type</label>
+                    <select asp-for="TransactionType" class="form-select bg-dark text-white border-secondary">
+                        @foreach (var type in FinTrack.Web.Models.Entities.DomainConstants.TransactionTypes)
+                        {
+                            <option value="@type">@type</option>
+                        }
+                    </select>
+                    <span asp-validation-for="TransactionType" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Category" class="form-label text-muted">Category</label>
+                    <select asp-for="Category" class="form-select bg-dark text-white border-secondary">
+                        @foreach (var cat in FinTrack.Web.Models.Entities.DomainConstants.TransactionCategories)
+                        {
+                            <option value="@cat">@cat</option>
+                        }
+                    </select>
+                    <span asp-validation-for="Category" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="Amount" class="form-label text-muted">Amount (EUR)</label>
+                    <input asp-for="Amount" type="number" step="0.01" min="0.01" class="form-control bg-dark text-white border-secondary" />
+                    <span asp-validation-for="Amount" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="ExecutedAt" class="form-label text-muted">Date</label>
+                    <input asp-for="ExecutedAt" type="date" class="form-control bg-dark text-white border-secondary" />
+                    <span asp-validation-for="ExecutedAt" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-check mb-4">
+                <input asp-for="IsRecurring" class="form-check-input" />
+                <label asp-for="IsRecurring" class="form-check-label text-muted">Recurring Transaction</label>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">Save Transaction</button>
+            <a asp-action="Index" class="btn btn-outline-light w-100 mt-2">Cancel</a>
+        </form>
+    </div>
+</div>

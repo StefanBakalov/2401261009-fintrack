@@ -1,0 +1,51 @@
+﻿@model FinTrack.Web.Models.ViewModels.AssetFormViewModel
+@{
+    ViewData["Title"] = "Create Asset";
+}
+
+<div class="container" style="max-width: 600px; margin-top: 2rem;">
+    <div class="fin-card">
+        <h3 class="mb-4">Create Asset</h3>
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Title" class="form-label text-muted">Asset Title</label>
+                <input asp-for="Title" class="form-control bg-dark text-white border-secondary" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="AssetCategory" class="form-label text-muted">Category</label>
+                <select asp-for="AssetCategory" class="form-select bg-dark text-white border-secondary">
+                    @foreach (var category in FinTrack.Web.Models.Entities.DomainConstants.AssetCategories)
+                    {
+                        <option value="@category">@category</option>
+                    }
+                </select>
+                <span asp-validation-for="AssetCategory" class="text-danger"></span>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label asp-for="EstimatedValueEur" class="form-label text-muted">Estimated Value (EUR)</label>
+                    <input asp-for="EstimatedValueEur" type="number" step="0.01" class="form-control bg-dark text-white border-secondary" />
+                    <span asp-validation-for="EstimatedValueEur" class="text-danger"></span>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label asp-for="OwnershipPercentage" class="form-label text-muted">Ownership %</label>
+                    <input asp-for="OwnershipPercentage" type="number" min="1" max="100" class="form-control bg-dark text-white border-secondary" />
+                    <span asp-validation-for="OwnershipPercentage" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-check mb-4">
+                <input asp-for="IsInsured" class="form-check-input" />
+                <label asp-for="IsInsured" class="form-check-label text-muted">Insured</label>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100">Save Asset</button>
+            <a asp-action="Index" class="btn btn-outline-light w-100 mt-2">Cancel</a>
+        </form>
+    </div>
+</div>

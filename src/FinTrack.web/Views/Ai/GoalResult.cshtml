@@ -1,0 +1,85 @@
+﻿@model FinTrack.Web.Models.ViewModels.GoalResultViewModel
+@{
+    ViewData["Title"] = "AI Goal Plan";
+}
+
+<div class="container mt-4" style="max-width: 800px;">
+    <div class="fin-card mb-4">
+        <h3>Goal: @Model.Request.GoalName</h3>
+        <p class="text-muted">Target: €@Model.Request.TargetAmount.ToString("N2") in @Model.Request.TimeframeYears years.</p>
+        <hr style="border-color: var(--card-border)" />
+        <div class="row text-center">
+            <div class="col-4">
+                <div class="stat-label">Free Liquidity</div>
+                <div class="stat-value">€@Model.FreeLiquidity.ToString("N2")</div>
+            </div>
+            <div class="col-4">
+                <div class="stat-label">Monthly Savings</div>
+                <div class="stat-value">€@Model.MonthlySavingCapacity.ToString("N2")</div>
+            </div>
+            <div class="col-4">
+                <div class="stat-label">Months to Goal</div>
+                <div class="stat-value text-success">@Model.MonthsToGoal</div>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.ErrorMessage != null)
+    {
+        <div class="alert alert-danger">@Model.ErrorMessage</div>
+    }
+    else if (Model.AiResult != null)
+    {
+        <h4 class="mb-3">AI Recommendations</h4>
+        <p class="text-muted mb-4">@Model.AiResult.Summary</p>
+
+        <div class="row g-4">
+            @foreach (var offer in Model.AiResult.Offers)
+            {
+                <div class="col-md-4">
+                    <div class="fin-card h-100 border-success">
+                        <span class="badge bg-success mb-2">@offer.Label</span>
+                        <h5>@offer.Title</h5>
+                        <p class="text-muted" style="font-size: 0.9rem;">@offer.Description</p>
+                        <hr style="border-color: var(--card-border)" />
+                        <strong class="text-success">Highlights</strong>
+                        <ul class="text-muted mt-1" style="font-size: 0.85rem; padding-left: 1rem;">
+                            @foreach (var h in offer.Highlights)
+                            {
+                                <li>@h</li>
+                            }
+                        </ul>
+                        @if (offer.Risks.Any())
+                        {
+                            <strong class="text-danger">Risks</strong>
+                            <ul class="text-muted mt-1" style="font-size: 0.85rem; padding-left: 1rem;">
+                                @foreach (var r in offer.Risks)
+                                {
+                                    <li>@r</li>
+                                }
+                            </ul>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (Model.AiResult.Warnings.Any())
+        {
+            <div class="alert alert-warning mt-4">
+                <strong>Important:</strong>
+                <ul class="mb-0">
+                    @foreach (var w in Model.AiResult.Warnings)
+                    {
+                        <li>@w</li>
+                    }
+                </ul>
+            </div>
+        }
+    }
+
+    <div class="mt-4 text-center">
+        <a asp-action="Goal" class="btn btn-outline-light">Try Another Goal</a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-success">Back to Dashboard</a>
+    </div>
+</div>

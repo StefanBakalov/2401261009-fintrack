@@ -1,0 +1,105 @@
+﻿@model FinTrack.Web.Models.ViewModels.InvestmentIndexViewModel
+@{
+    ViewData["Title"] = "Investments";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Investments</h2>
+
+    @if (User.IsInRole("2"))
+    {
+        <a asp-action="Create" class="btn btn-success mb-3">+ New Investment</a>
+    }
+
+    <form asp-action="Index" method="get" class="mb-4">
+        <div class="row g-2">
+            <div class="col-md-5">
+                <input type="text" name="searchString" value="@Model.SearchString" class="form-control bg-dark text-white border-secondary" placeholder="Search by asset name..." />
+            </div>
+            <div class="col-md-3">
+                <select name="assetTypeFilter" class="form-select bg-dark text-white border-secondary">
+                    <option value="">All Types</option>
+                    @foreach (var type in FinTrack.Web.Models.Entities.DomainConstants.InvestmentTypes)
+                    {
+                        <option value="@type" selected="@(Model.AssetTypeFilter == type)">@type</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button type="submit" class="btn btn-success w-100">Search</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="fin-card p-0 overflow-hidden">
+        <table class="table table-dark table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>
+                        <a asp-action="Index" asp-route-sortOrder="@ViewData["NameSortParm"]" asp-route-searchString="@Model.SearchString" asp-route-assetTypeFilter="@Model.AssetTypeFilter" class="text-white text-decoration-none">
+                            Asset @(ViewData["CurrentSort"]?.ToString() == "name_desc" ? "▼" : "▲")
+                        </a>
+                    </th>
+                    <th>Type</th>
+                    <th>Symbol</th>
+                    <th>Qty</th>
+                    <th>
+                        <a asp-action="Index" asp-route-sortOrder="@ViewData["ValueSortParm"]" asp-route-searchString="@Model.SearchString" asp-route-assetTypeFilter="@Model.AssetTypeFilter" class="text-white text-decoration-none">
+                            Total Value @(ViewData["CurrentSort"]?.ToString() == "value_desc" ? "▼" : "▲")
+                        </a>
+                    </th>
+                    <th>Profit/Loss</th>
+                    @if (User.IsInRole("2"))
+                    {
+                        <th>Actions</th>
+                    }
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Investments.Items.Any())
+                {
+                    <tr><td colspan="7" class="text-center text-muted py-4">No investments found.</td></tr>
+                }
+                @foreach (var item in Model.Investments.Items)
+                {
+                    var totalValue = item.Quantity * item.CurrentPriceEur;
+                    var costBasis = item.Quantity * item.PurchasePriceEur;
+                    var profitLoss = totalValue - costBasis;
+                    var isProfit = profitLoss >= 0;
+
+                    <tr>
+                        <td>@item.AssetName</td>
+                        <td><span class="badge bg-secondary">@item.AssetType</span></td>
+                        <td>@item.Symbol</td>
+                        <td>@item.Quantity.ToString("0.########")</td>
+                        <td class="text-white fw-bold">€@totalValue.ToString("N2")</td>
+                        <td class="@(isProfit ? "text-success" : "text-danger") fw-bold">
+                            @(isProfit ? "+" : "")€@profitLoss.ToString("N2")
+                        </td>
+                        <td>
+                            @if (User.IsInRole("2"))
+                            {
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-outline-light">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (Model.Investments.TotalPages > 1)
+    {
+        <nav class="mt-3">
+            <ul class="pagination justify-content-center">
+                @for (int i = 1; i <= Model.Investments.TotalPages; i++)
+                {
+                    <li class="page-item @(i == Model.Investments.PageNumber ? "active" : "")">
+                        <a class="page-link bg-dark text-white border-secondary" asp-action="Index" asp-route-pageNumber="@i" asp-route-searchString="@Model.SearchString" asp-route-assetTypeFilter="@Model.AssetTypeFilter" asp-route-sortOrder="@Model.SortOrder">@i</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+</div>
